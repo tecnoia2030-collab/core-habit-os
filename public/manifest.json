@@ -1,0 +1,17 @@
+{
+  "name": "Habit Tracker - Premium",
+  "short_name": "HabitTracker",
+  "description": "Core Habit OS - Minimalist & Powerful Habit Tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

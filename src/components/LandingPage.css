@@ -1,0 +1,344 @@
+:root {
+    --lp-bg: #020617;
+    --lp-neon-blue: #0ea5e9;
+    --lp-neon-purple: #8b5cf6;
+    --lp-text-primary: #f8fafc;
+    --lp-text-secondary: #94a3b8;
+    --lp-glass: rgba(15, 23, 42, 0.7);
+    --lp-border: rgba(255, 255, 255, 0.08);
+}
+
+.lp-container {
+    background-color: var(--lp-bg);
+    color: var(--lp-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Animations */
+.lp-bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.lp-glow-sphere {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+/* Navbar */
+.lp-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 80px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--lp-border);
+}
+
+.lp-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.lp-nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.lp-nav-link {
+    color: var(--lp-text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.lp-nav-link:hover {
+    color: var(--lp-neon-blue);
+}
+
+/* Hero Section */
+.lp-hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.lp-badge {
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--lp-neon-blue);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: fade-in-up 0.8s ease-out;
+}
+
+.lp-hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 1000px;
+    animation: fade-in-up 1s ease-out 0.2s backwards;
+}
+
+.lp-hero p {
+    font-size: 20px;
+    color: var(--lp-text-secondary);
+    max-width: 600px;
+    margin-bottom: 40px;
+    animation: fade-in-up 1s ease-out 0.4s backwards;
+}
+
+.lp-cta-group {
+    display: flex;
+    gap: 20px;
+    animation: fade-in-up 1s ease-out 0.6s backwards;
+}
+
+.lp-btn-primary {
+    background: linear-gradient(135deg, var(--lp-neon-blue), var(--lp-neon-purple));
+    color: white;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.lp-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4);
+}
+
+.lp-btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-weight: 800;
+    border: 1px solid var(--lp-border);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lp-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Features Section */
+.lp-section {
+    padding: 120px 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.lp-section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.lp-section-header h2 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 16px;
+}
+
+.lp-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.lp-feature-card {
+    background: var(--lp-glass);
+    border: 1px solid var(--lp-border);
+    padding: 40px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.lp-feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--lp-neon-blue);
+}
+
+.lp-feature-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(14, 165, 233, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lp-neon-blue);
+    margin-bottom: 24px;
+}
+
+.lp-feature-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.lp-feature-card p {
+    color: var(--lp-text-secondary);
+    line-height: 1.6;
+}
+
+/* Pricing Section */
+.lp-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.lp-price-card {
+    padding: 48px;
+    border-radius: 32px;
+    background: var(--lp-glass);
+    border: 1px solid var(--lp-border);
+    text-align: center;
+}
+
+.lp-price-card.featured {
+    border: 2px solid var(--lp-neon-blue);
+    position: relative;
+    transform: scale(1.05);
+}
+
+.lp-price-card.featured::before {
+    content: 'BEST VALUE';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--lp-neon-blue);
+    color: white;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 900;
+    border-radius: 99px;
+}
+
+.lp-price-amount {
+    font-size: 64px;
+    font-weight: 900;
+    margin: 24px 0;
+}
+
+.lp-price-amount span {
+    font-size: 18px;
+    color: var(--lp-text-secondary);
+    font-weight: 600;
+}
+
+.lp-price-features {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0;
+    text-align: left;
+}
+
+.lp-price-features li {
+    padding: 12px 0;
+    color: var(--lp-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(100px, 50px);
+    }
+}
+
+.gradient-text-lp {
+    background: linear-gradient(135deg, #fff 0%, var(--lp-neon-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 768px) {
+    .lp-nav {
+        padding: 20px;
+    }
+
+    .lp-nav-links {
+        display: none;
+    }
+
+    .lp-section {
+        padding: 80px 20px;
+    }
+
+    .lp-pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-price-card.featured {
+        transform: scale(1);
+    }
+}
